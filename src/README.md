@@ -5,7 +5,7 @@ Python scripts for data exploration, engagement analysis and visualization using
 | File | Responsibility |
 | --- | --- |
 | `analyze.py` | Read raw CSVs, validate keys/types/dates, profile quality issues, calculate observation windows, study targets, fixed-cohort retention, module usage, early behavior and sensitivity scenarios |
-| `plot_results.py` | Read `reports/extended_analysis.json` and render four narrative figures as PNG and SVG |
+| `plot_results.py` | Read `reports/extended_analysis.json` and render four figures as PNG and SVG |
 
 ```sh
 python -m pip install -r requirements.txt
@@ -13,7 +13,7 @@ python src/analyze.py --input-dir data/raw
 python src/plot_results.py
 ```
 
-Run from the repository root. `--input-dir` may point to another authorized folder containing the two source filenames. By default the analysis uses this repository's `data/raw` folder.
+Run from the repository root. `--input-dir` may point to another folder containing the two source filenames. By default the analysis uses this repository's `data/raw` folder.
 
 ## Data handling
 
@@ -23,7 +23,7 @@ Run from the repository root. `--input-dir` may point to another authorized fold
 - Include users with no recorded activity in eligible denominators; exclude incomplete observation windows.
 - Reconcile subgroup counts, summed module hours, frequency bands and the retention decomposition before exporting.
 
-Run normally without Python's `-O` flag: validation assertions must remain enabled. Assertions stop the analysis rather than silently replacing invalid source values.
+Run normally without Python's `-O` flag: validation assertions must remain enabled. Assertions stop the analysis instead of silently replacing invalid source values.
 
 ## Outputs
 

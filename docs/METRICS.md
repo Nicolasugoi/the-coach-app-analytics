@@ -12,11 +12,11 @@
 | Mean daily study across cohort | Total study hours × 60 | Eligible users × 7 for a complete week |
 | Module adoption | Users with positive module time on ≥1 day | All 30-day-eligible users |
 | Repeat among adopters | Users with module time on ≥2 distinct days | Module adopters in the same 30-day window |
-| Week 8 participation | Users with study time on days 56–62 | Users observable through day 62; grouped by days 0–6 behavior |
+| Week 8 participation | Users with study time on days 56-62 | Users observable through day 62; grouped by days 0-6 behavior |
 
-Activation day is day 0. Windows are inclusive: day 0–29, day 0–119, day 0–149. Week index w covers days 7w through 7w+6. These are elapsed calendar dates; the sources do not contain timestamps for rolling 24-hour windows.
+Activation day is day 0. Windows are inclusive: day 0-29, day 0-119, day 0-149. Week index w covers days 7w through 7w+6. These are elapsed calendar dates; the sources do not contain timestamps for rolling 24-hour windows.
 
-`age` contains onboarding categories and is not a continuous age measure. `motivation` is self-reported; retain Other. `total_complete_lesson` counts communication lessons, not all app lessons. `active_at` is the earliest Pro activation across purchases. `expire_date` alone cannot reconstruct subscription history.
+`age` contains onboarding categories and is not a continuous age measure. `motivation` is self-reported; retain Other. `total_complete_lesson` counts only communication lessons. `active_at` is the earliest Pro activation across purchases. `expire_date` alone cannot reconstruct subscription history.
 
 Source `communicate_roadmap` corresponds to the supplied dictionary's `communication_roadmap`. The second `check_in_date` column is a day component. The SQL import names it `check_in_day`; pandas independently reads it as `check_in_date.1`. Redundant date parts are checked separately.
 

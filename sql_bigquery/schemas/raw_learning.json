@@ -1,0 +1,14 @@
+[
+  {"name": "user_id",               "type": "STRING", "mode": "NULLABLE", "description": "Learner identifier"},
+  {"name": "check_in_date",         "type": "STRING", "mode": "NULLABLE", "description": "Log date, month/day/year (first check_in_date header)"},
+  {"name": "total_using_time",      "type": "STRING", "mode": "NULLABLE", "description": "Total app time, hours"},
+  {"name": "gym",                   "type": "STRING", "mode": "NULLABLE", "description": "Gym module time, hours"},
+  {"name": "other",                 "type": "STRING", "mode": "NULLABLE", "description": "Other learning time, hours"},
+  {"name": "communicate_roadmap",   "type": "STRING", "mode": "NULLABLE", "description": "Communication roadmap time, hours"},
+  {"name": "vocabulary_roadmap",    "type": "STRING", "mode": "NULLABLE", "description": "Vocabulary roadmap time, hours"},
+  {"name": "onion_gpt",             "type": "STRING", "mode": "NULLABLE", "description": "Onion GPT time, hours"},
+  {"name": "total_complete_lesson", "type": "STRING", "mode": "NULLABLE", "description": "Completed communication lessons"},
+  {"name": "check_in_day",          "type": "STRING", "mode": "NULLABLE", "description": "Redundant day of month (second check_in_date header)"},
+  {"name": "check_in_month",        "type": "STRING", "mode": "NULLABLE", "description": "Redundant month"},
+  {"name": "check_in_year",         "type": "STRING", "mode": "NULLABLE", "description": "Redundant year"}
+]

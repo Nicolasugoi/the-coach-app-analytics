@@ -1,0 +1,16 @@
+[
+  {"name": "user_id",       "type": "STRING", "mode": "NULLABLE", "description": "Learner identifier"},
+  {"name": "install_date",  "type": "STRING", "mode": "NULLABLE", "description": "App install date, month/day/year"},
+  {"name": "os",            "type": "STRING", "mode": "NULLABLE", "description": "Operating system"},
+  {"name": "age",           "type": "STRING", "mode": "NULLABLE", "description": "Self-reported age group"},
+  {"name": "motivation",    "type": "STRING", "mode": "NULLABLE", "description": "Self-reported learning motivation (Windows-1258 decoded to UTF-8)"},
+  {"name": "active_at",     "type": "STRING", "mode": "NULLABLE", "description": "First Pro activation date, month/day/year"},
+  {"name": "expire_date",   "type": "STRING", "mode": "NULLABLE", "description": "Subscription expiry date, month/day/year"},
+  {"name": "install_day",   "type": "STRING", "mode": "NULLABLE", "description": "Redundant install day of month"},
+  {"name": "install_month", "type": "STRING", "mode": "NULLABLE", "description": "Redundant install month"},
+  {"name": "install_year",  "type": "STRING", "mode": "NULLABLE", "description": "Redundant install year"},
+  {"name": "expire_day",    "type": "STRING", "mode": "NULLABLE", "description": "Redundant expiry day of month"},
+  {"name": "expire_month",  "type": "STRING", "mode": "NULLABLE", "description": "Redundant expiry month"},
+  {"name": "expire_year",   "type": "STRING", "mode": "NULLABLE", "description": "Redundant expiry year"},
+  {"name": "plan",          "type": "STRING", "mode": "NULLABLE", "description": "Subscription plan"}
+]

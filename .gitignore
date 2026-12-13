@@ -1,0 +1,8 @@
+data/raw/_bigquery_utf8/
+data/processed_bigquery/
+__pycache__/
+*.py[cod]
+.venv/
+.pbi/
+*.duckdb
+*.duckdb.wal

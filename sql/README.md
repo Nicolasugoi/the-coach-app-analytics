@@ -25,7 +25,7 @@ Alternatively execute each file's contents in order in a DuckDB-compatible SQL e
 
 The first import installs and loads DuckDB's `encodings` extension to read the original Windows-1258 user file. First installation needs access to the extension repository. The learning file is UTF-8. Keep both original source filenames under `data/raw` or edit their paths in `00_import.sql`.
 
-**Dialect:** DuckDB (verified with 2.0.0).
+Dialect: DuckDB (verified with 2.0.0). A parallel Google BigQuery (GoogleSQL) implementation with the same metric logic and export contracts is in [`../sql_bigquery/`](../sql_bigquery/README.md).
 
 ## Analytical pipeline
 
@@ -34,7 +34,7 @@ flowchart TD
     A[raw_users + raw_learning] --> B[users + learning_typed]
     B --> C[daily: joined records and quality flags]
     C --> D[user_windows: 30 / 120 / 150 days]
-    C --> E[user_weeks: complete weeks 0–12]
+    C --> E[user_weeks: complete weeks 0-12]
     D --> F[module_user30: usage and repeat days]
     C --> G[daily_progress + user_milestones]
     D --> H[goals_agg]
@@ -47,12 +47,12 @@ flowchart TD
 
 ## Cleaning and validation decisions
 
-1. **Types and grain:** dates use month/day/year; time counters remain hours. `users` must have unique nonnull IDs; learning must have one row per user/date and valid foreign keys.
-2. **Invalid measurements:** malformed dates, missing/nonfinite numbers and negative durations stop execution. They are not converted to zero.
-3. **Questionable records:** flag pre-activation logs, post-expiry logs, logs before installation, days above eight hours, inconsistent date parts and module totals exceeding app time. These are investigation flags, not automatic deletion rules.
-4. **Eligibility:** day 0 is activation. A 30-day window is days 0–29; week 8 is days 56–62. Retain inactive users through left joins, but exclude windows that extend beyond available observation.
-5. **Missing activity:** zero-fill only absent activity aggregates for eligible users, under the complete-tracking assumption.
-6. **Export:** retain all aggregate cells internally; exclude cohort/plan cells with fewer than ten eligible users from the three dashboard fact exports.
+1. Types and grain: dates use month/day/year and time counters remain in hours. `users` must have unique nonnull IDs; learning records must have one row per user/date and valid foreign keys.
+2. Invalid measurements: malformed dates, missing/nonfinite numbers and negative durations stop execution rather than becoming zero.
+3. Questionable records: pre-activation logs, post-expiry logs, logs before installation, days above eight hours, inconsistent date parts and module totals exceeding app time are flagged. These flags mark rows for investigation without deleting them.
+4. Eligibility: day 0 is activation. A 30-day window covers days 0-29 and week 8 covers days 56-62. Left joins keep inactive users, while windows extending past the observation cutoff are excluded.
+5. Missing activity: zero-fill only absent activity aggregates for eligible users, assuming complete tracking.
+6. Export: retain all aggregate cells internally, and exclude cohort/plan cells with fewer than ten eligible users from the three dashboard fact exports.
 
 ## SQL techniques demonstrated
 

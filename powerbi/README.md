@@ -1,9 +1,10 @@
-# Power BI - Paid Learner Engagement
+# Power BI - Paid learner engagement
 
 An interactive report exploring paid learners' study targets, retention and module usage. Power Query prepares the aggregate data, a relational model connects the tables, and DAX measures support comparisons by cohort, plan and observation period.
 
 ## Files
 
+- [TheCoach.pdf](TheCoach.pdf): an exported 3-page PDF of the dashboard for quick browser viewing without Power BI Desktop.
 - [TheCoach.pbix](TheCoach.pbix): the report, including its data model, measures and three dashboard pages.
 - [TheCoach_template.pbit](TheCoach_template.pbit): a reusable template containing queries, model definitions, measures and report pages. It requires a local data source when opened.
 
@@ -26,7 +27,7 @@ The separate dimensions provide consistent slicers while respecting the differen
 
 ### 3. Calculate metrics with DAX
 
-Measures recompute ratios within the selected filter context rather than average percentages from separate cohorts. Key measures include:
+Measures recompute ratios within the selected filter context rather than average percentages from separate cohorts. Core measures include:
 
 ```dax
 Eligible learners =
@@ -55,11 +56,11 @@ The period guard prevents adding the same users across different target windows.
 | Retention: Showing up vs Learning | Distinguish returning to the app from recorded learning | Weekly lines, eligible-population table, cohort matrix and week/cohort/plan slicers |
 | Module adoption and repeat learning | Separate module reach from repeat usage | Adoption/repeat bars, usage-depth table, KPI cards and module/cohort/plan slicers |
 
-Slicers allow comparisons across cohorts and plans. KPI cards highlight the main results, while supporting tables show the counts behind each rate.
+Slicers allow comparisons across cohorts and plans. KPI cards show the main results, while supporting tables show the counts behind each rate.
 
 ## Open and refresh
 
 1. Open the PBIX, or open the PBIT to create a new report.
-2. Set `DataFolder` to the absolute path of this repository's `data/processed` folder. For an existing report, use **Transform data → Manage parameters**.
+2. Set `DataFolder` to the absolute path of this repository's `data/processed` folder. For an existing report, use Transform data > Manage parameters.
 3. Apply changes and refresh using the CSVs in `data/processed`.
 4. Select one period on the goals page, then use cohort and plan filters. Inspect the accompanying count table before comparing rates.
