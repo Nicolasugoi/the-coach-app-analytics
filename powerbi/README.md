@@ -7,6 +7,21 @@ An interactive report exploring paid learners' study targets, retention and modu
 - [TheCoach.pdf](TheCoach.pdf): an exported 3-page PDF of the dashboard for quick browser viewing without Power BI Desktop.
 - [TheCoach.pbix](TheCoach.pbix): the report, including its data model, measures and three dashboard pages.
 - [TheCoach_template.pbit](TheCoach_template.pbit): a reusable template containing queries, model definitions, measures and report pages. It requires a local data source when opened.
+- [pics/](pics): PNG screenshots of the three dashboard pages (`TheCoach-01.png`, `TheCoach-02.png`, `TheCoach-03.png`).
+
+## Dashboard preview
+
+### Page 1: Goal Attainment
+
+![Goal Attainment](pics/TheCoach-01.png)
+
+### Page 2: Retention - Showing up vs Learning
+
+![Retention: Showing up vs Learning](pics/TheCoach-02.png)
+
+### Page 3: Module adoption and repeat learning
+
+![Module adoption and repeat learning](pics/TheCoach-03.png)
 
 ## Report development
 
