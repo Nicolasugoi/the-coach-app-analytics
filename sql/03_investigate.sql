@@ -30,19 +30,29 @@ SELECT module,sum(eligible_users) AS eligible_users,
 FROM modules_agg GROUP BY module ORDER BY adoption_rate DESC;
 
 -- 4. Sensitivity: removing flagged days is a lower recorded-hours scenario,
--- not a claim that the remaining values are the true hours. Denominator stays fixed.
+-- not a claim that the remaining values are the true hours. Row exclusions keep
+-- the 12,851 denominator fixed; excluding users with date conflicts reduces it.
 WITH sensitivity AS (
-    SELECT w.user_id,w.study_hours AS primary_hours,
-           coalesce(sum(d.study_hours) FILTER (WHERE NOT d.extreme_day),0) AS without_extreme_hours,
-           coalesce(sum(d.study_hours) FILTER (WHERE NOT d.module_over_total),0) AS without_overlap_hours
-    FROM user_windows w LEFT JOIN daily d
-      ON w.user_id=d.user_id AND d.day_index BETWEEN 0 AND 29
-    WHERE w.period_days=30 GROUP BY w.user_id,w.study_hours
+    SELECT w.user_id,
+           w.study_hours AS primary_hours,
+           NOT (u.install_date > u.active_at OR u.expire_date < u.active_at) AS valid_dates,
+           coalesce(sum(d.study_hours) FILTER (WHERE NOT d.extreme_day), 0) AS without_extreme_hours,
+           coalesce(sum(d.study_hours) FILTER (WHERE NOT d.module_over_total), 0) AS without_overlap_hours,
+           coalesce(sum(d.study_hours) FILTER (WHERE NOT d.extreme_day AND NOT d.module_over_total), 0) AS without_either_hours
+    FROM user_windows w
+    JOIN users u USING (user_id)
+    LEFT JOIN daily d
+      ON w.user_id = d.user_id AND d.day_index BETWEEN 0 AND 29
+    WHERE w.period_days = 30
+    GROUP BY w.user_id, w.study_hours, valid_dates
 )
 SELECT count(*) AS eligible_users,
        count(*) FILTER (WHERE primary_hours >= 20) AS primary_achievers,
        count(*) FILTER (WHERE without_extreme_hours >= 20) AS without_extreme_achievers,
-       count(*) FILTER (WHERE without_overlap_hours >= 20) AS without_overlap_achievers
+       count(*) FILTER (WHERE without_overlap_hours >= 20) AS without_overlap_achievers,
+       count(*) FILTER (WHERE without_either_hours >= 20) AS without_either_achievers,
+       count(*) FILTER (WHERE valid_dates) AS valid_date_eligible_users,
+       count(*) FILTER (WHERE valid_dates AND primary_hours >= 20) AS valid_date_achievers
 FROM sensitivity;
 
 -- 5. Early behavior versus later learning: association, not causation.

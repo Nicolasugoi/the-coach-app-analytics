@@ -1,6 +1,6 @@
 # The Coach - Kết quả phân tích hành vi học tập
 
-Báo cáo này phân tích 13.462 người dùng trả phí và 413.598 bản ghi theo ngày từ dữ liệu cuộc thi được cung cấp, chốt quan sát đến hết 24/6/2024. Nội dung mới chỉ dừng lại ở việc mô tả hành vi học từ dữ liệu sẵn có, chưa đi vào đề xuất chỉnh sửa sản phẩm hay kế hoạch hành động. Thời gian học được tính bằng tổng của năm module (bao gồm cả `other`), mặc dù vẫn có khả năng thời gian bị tính trùng đôi chút.
+Báo cáo này phân tích 13.462 người dùng trả phí và 413.598 bản ghi theo ngày từ dữ liệu cuộc thi được cung cấp, chốt quan sát đến hết 24/6/2024. Nội dung dưới đây tập trung mô tả hành vi học từ dữ liệu quan sát; ba đề xuất can thiệp sản phẩm kèm thiết kế thử nghiệm (A/B test) được tóm tắt tại `README.md`. Thời gian học được tính bằng tổng của năm module (bao gồm cả `other`), mặc dù vẫn có khả năng thời gian bị tính trùng đôi chút.
 
 ## 1. Chỉ 5,46% người dùng đạt 20 giờ trong tháng đầu
 

@@ -4,7 +4,7 @@
 
 Sau lần kích hoạt Pro đầu tiên, người dùng tích lũy thời gian học ra sao, bao nhiêu người đạt mục tiêu 20 giờ trong 30 ngày đầu, và phần nào đang giảm: tỷ lệ quay lại, tần suất học hay thời lượng mỗi ngày học?
 
-Báo cáo này chỉ dừng lại ở việc đánh giá hành vi học và mức độ đạt mục tiêu, chưa đề xuất chỉnh sửa tính năng, chạy thử nghiệm hay kế hoạch marketing như một bản đề xuất hành động hoàn chỉnh.
+Tài liệu này tập trung vào phương pháp đo lường hành vi học và mức độ đạt mục tiêu; vì log lịch sử chỉ mang tính quan sát và chưa có đối chứng ngẫu nhiên, các hướng can thiệp sản phẩm được tóm tắt tại `README.md` dưới dạng giả thuyết thử nghiệm (A/B test) thay vì kết luận nhân quả trực tiếp.
 
 ## Trình tự ra quyết định
 
